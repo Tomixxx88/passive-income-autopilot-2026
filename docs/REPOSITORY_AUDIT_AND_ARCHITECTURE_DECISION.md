@@ -79,3 +79,31 @@ No outbound outreach, paid advertising, purchases, production deployment, or han
 Human approval remains mandatory for spending, subscriptions, sending messages, publishing, customer data access, contracts, payments/refunds, DNS/domain changes, production deployments, destructive actions, and permission/credential changes.
 
 **Truth rule:** repository existence is not a running service; README claims are not runtime evidence; a successful install is not a secure deployment; a pilot is not product-market fit; revenue is not profit.
+
+
+## 8. Paperclip-specific deployment note (verified from repository files)
+
+The inspected root `package.json` identifies Paperclip as a private ESM workspace and exposes build, typecheck, test, database migration, backup, and rollback-related scripts. Its README says:
+- The app is a Node.js server and React UI.
+- `pnpm test` runs the default Vitest suite and does **not** run Playwright browser suites.
+- Browser/E2E suites are separate.
+- Anonymous usage telemetry is enabled by default and can be disabled with `PAPERCLIP_TELEMETRY_DISABLED=1`, `DO_NOT_TRACK=1`, or `telemetry.enabled: false`.
+
+**Required configuration before any deployment:** explicitly disable telemetry unless the owner makes an informed decision otherwise; bind the service to localhost/private network; configure authentication and backup/restore; inspect environment defaults and secret handling; run typecheck, unit tests, and relevant E2E/security checks. A successful unit test run alone is not a production readiness signal.
+
+Paperclip's checked-in `LICENSE` is MIT. This is a license observation only, not a security or operational approval.
+
+## 9. Current execution status
+
+- [x] Read-only GitHub inventory of the five candidate repositories.
+- [x] Read root README for agency-agents, Ruflo, Paperclip, and skills-IA.
+- [x] Read Paperclip root package manifest and LICENSE.
+- [x] Create and verify CASHFLOW AI X operating blueprint.
+- [x] Create and verify this architecture decision record.
+- [ ] Inspect Paperclip deployment/security docs and relevant configuration defaults.
+- [ ] Inspect passive-income repository tree and verify whether claimed product artifacts exist.
+- [ ] Inspect selected agent runbooks and skill files.
+- [ ] Choose and test the actual hosting/runtime environment.
+- [ ] Launch one synthetic-data test company and prove approval, pause, budget, audit and recovery controls.
+
+No runtime installation or deployment has been performed in this phase.
