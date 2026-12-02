@@ -107,3 +107,17 @@ Paperclip's checked-in `LICENSE` is MIT. This is a license observation only, not
 - [ ] Launch one synthetic-data test company and prove approval, pause, budget, audit and recovery controls.
 
 No runtime installation or deployment has been performed in this phase.
+
+
+## 10. Paperclip local development prerequisites and network exposure
+
+The checked-in `doc/DEVELOPING.md` states local development prerequisites of **Node.js 24.11+** and **pnpm 9+**. It documents the API on `localhost:3100`, a health endpoint, local state isolation via `--data-dir`, and managed start/stop commands.
+
+Important exposure warning: the documented mobile preview mode binds `0.0.0.0` and accepts any Host. Do not start that mode on a public or untrusted network until authentication, firewalling, TLS/tunnel policy, and mutation protections have been reviewed and tested. A phone-friendly preview is not automatically a secure production deployment.
+
+The repository README states telemetry is enabled by default; disable it explicitly before any test instance unless the owner chooses otherwise. The root manifest includes extensive test and typecheck scripts, but no tests have been run in this review because no runtime was installed or executed.
+
+## 11. Revised status
+- [x] Read Paperclip local development guide and confirm Node/pnpm prerequisites.
+- [x] Identify mobile preview's broad network bind as a deployment caution.
+- [ ] Verify authentication, authorization, secret storage, and network defaults from the relevant subsystem documentation and source code.
